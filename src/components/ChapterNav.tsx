@@ -10,6 +10,8 @@ import {
   Code2,
   Download,
   FolderKanban,
+  Github,
+  Linkedin,
   Mail,
   Menu,
   Sparkles,
@@ -211,23 +213,47 @@ export function ChapterNav() {
           })}
         </nav>
 
-        <a
-          href={profile.cvPath}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={collapsed ? ui.downloadCv : undefined}
-          className={`mt-auto border border-line bg-white transition hover:bg-ink hover:text-paper ${
-            collapsed
-              ? "flex items-center justify-center p-2.5"
-              : "px-3 py-2 text-center text-xs uppercase tracking-widest"
-          }`}
-        >
-          {collapsed ? (
-            <Download size={18} strokeWidth={1.75} />
-          ) : (
-            ui.downloadCv
-          )}
-        </a>
+        <div className={`mt-auto flex items-center ${collapsed ? "flex-col gap-1.5" : "gap-2"}`}>
+          <a
+            href={profile.cvPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={ui.downloadCv}
+            aria-label={ui.downloadCv}
+            className={`border border-line bg-white transition hover:bg-ink hover:text-paper ${
+              collapsed
+                ? "flex items-center justify-center p-2"
+                : "min-w-0 flex-1 px-2 py-2 text-center text-[10px] uppercase tracking-wider"
+            }`}
+          >
+            <span className={collapsed ? "sr-only" : ""}>{ui.downloadCv}</span>
+            {collapsed && <Download size={16} strokeWidth={1.75} aria-hidden="true" />}
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={ui.githubLabel}
+            aria-label={ui.githubLabel}
+            className={`flex items-center justify-center border border-line bg-white text-ink-muted transition hover:border-ink hover:bg-ink hover:text-paper ${
+              collapsed ? "p-2" : "p-2.5"
+            }`}
+          >
+            <Github size={collapsed ? 16 : 18} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={ui.linkedinLabel}
+            aria-label={ui.linkedinLabel}
+            className={`flex items-center justify-center border border-line bg-white text-ink-muted transition hover:border-ink hover:bg-ink hover:text-paper ${
+              collapsed ? "p-2" : "p-2.5"
+            }`}
+          >
+            <Linkedin size={collapsed ? 16 : 18} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </div>
       </aside>
     </>
   );

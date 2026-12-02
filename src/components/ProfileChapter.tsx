@@ -13,16 +13,30 @@ export function ProfileChapter() {
         <p className="chapter-number">01</p>
         <h2 className="font-display text-4xl md:text-5xl">{ui.sectionProfile}</h2>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="mt-12 space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="space-y-6 text-lg leading-relaxed text-ink-soft"
+            className="grid grid-cols-[88px_minmax(0,1fr)] items-start gap-5 border border-line bg-white p-5 sm:grid-cols-[128px_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-8"
           >
-            {profile.bio.map((p) => (
-              <p key={p.slice(0, 30)}>{p}</p>
-            ))}
+            <Avatar
+              size="md"
+              src={profile.avatarPath}
+              alt={profile.name}
+              className="sm:h-28 sm:w-28"
+            />
+            <div className="min-w-0">
+              <p className="font-display text-2xl sm:text-3xl">{profile.name}</p>
+              <p className="mt-1 text-sm font-medium text-[#41675d] sm:text-base">
+                {profile.role}
+              </p>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+                {profile.bio.map((p) => (
+                  <p key={p.slice(0, 30)}>{p}</p>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
           <motion.div
@@ -30,15 +44,9 @@ export function ProfileChapter() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="space-y-8"
+            className="grid gap-6 md:grid-cols-2"
           >
-            <div className="flex flex-col items-center border border-line bg-white p-6 text-center lg:items-start lg:text-left">
-              <Avatar size="lg" src={profile.avatarPath} alt={profile.name} />
-              <p className="mt-4 font-display text-xl">{profile.name}</p>
-              <p className="mt-1 text-sm text-ink-soft">{profile.role}</p>
-            </div>
-
-            <div>
+            <div className="border border-line bg-white p-6">
               <h3 className="font-mono text-xs uppercase tracking-widest text-ink-muted">
                 {ui.languagesTitle}
               </h3>
@@ -52,7 +60,7 @@ export function ProfileChapter() {
               </ul>
             </div>
 
-            <div>
+            <div className="border border-line bg-white p-6">
               <h3 className="font-mono text-xs uppercase tracking-widest text-ink-muted">
                 {ui.interestsTitle}
               </h3>

@@ -14,6 +14,7 @@ export const fr: SiteContent = {
     email: "mesbahnassima0@gmail.com",
     phone: "+212 6 97 89 75 16",
     github: "https://github.com/Nassimames",
+    linkedin: "https://www.linkedin.com/in/nassima-mesbah-980a40252/",
     location: "Casablanca, Maroc",
     cvPath: "/assets/cv/Nassima-MESBAH-CV.pdf",
     avatarPath: "/assets/profile/avatar.png",
@@ -91,6 +92,7 @@ export const fr: SiteContent = {
     emailLabel: "Email",
     phoneLabel: "Téléphone",
     githubLabel: "GitHub",
+    linkedinLabel: "LinkedIn",
     nowEyebrow: "En cours · Apprentissage",
     nowIntro:
       "Je poursuis mon apprentissage à travers trois axes complémentaires : les agents IA, le développement logiciel et le DevOps & Cloud, en privilégiant la pratique, les projets concrets et les bonnes pratiques.",

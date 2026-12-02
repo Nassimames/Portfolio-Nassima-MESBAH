@@ -162,6 +162,7 @@ export type SiteContent = {
     email: string;
     phone: string;
     github: string;
+    linkedin: string;
     location: string;
     cvPath: string;
     avatarPath: string;
@@ -220,6 +221,7 @@ export type SiteContent = {
     emailLabel: string;
     phoneLabel: string;
     githubLabel: string;
+    linkedinLabel: string;
     nowEyebrow: string;
     nowIntro: string;
     nowPathTitle: string;

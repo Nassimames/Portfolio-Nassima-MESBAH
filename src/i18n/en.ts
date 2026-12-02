@@ -14,6 +14,7 @@ export const en: SiteContent = {
     email: "mesbahnassima0@gmail.com",
     phone: "+212 6 97 89 75 16",
     github: "https://github.com/Nassimames",
+    linkedin: "https://www.linkedin.com/in/nassima-mesbah-980a40252/",
     location: "Casablanca, Morocco",
     cvPath: "/assets/cv/CV Nassima english.pdf",
     avatarPath: "/assets/profile/avatar.png",
@@ -91,6 +92,7 @@ export const en: SiteContent = {
     emailLabel: "Email",
     phoneLabel: "Phone",
     githubLabel: "GitHub",
+    linkedinLabel: "LinkedIn",
     nowEyebrow: "Now · Learning",
     nowIntro:
       "I’m continuing my learning through three complementary tracks: AI agents, software development, and DevOps & Cloud, with a focus on hands-on practice, real-world projects, and best practices.",
