@@ -51,11 +51,12 @@ export const fr: SiteContent = {
     projectsIntro:
       "Captures réelles de vos livrables — GoBeldi, QuranApp, MyShop, Mobile, GAD-H et Mooster.",
     personalProjectsIntro:
-      "Des produits indépendants conçus autour de besoins concrets, de règles métier réfléchies et d'interfaces utiles.",
+      "Des projets indépendants qui partent de questions concrètes et prennent forme en produits utiles — du métier à l'exploration de l'intelligence artificielle.",
     personalProjectFeatures: "Fonctionnalités clés",
     technologyStack: "Technologies",
     liveDemo: "Voir la démo",
     viewSourceCode: "Voir le code source",
+    linkedinDemo: "Voir la démo LinkedIn",
     certificationsIntro:
       "Cisco Networking Academy, IBM Coursera — Python, IA, Big Data et English for IT.",
     skillsIntro:
@@ -92,7 +93,7 @@ export const fr: SiteContent = {
     githubLabel: "GitHub",
     nowEyebrow: "En cours · Apprentissage",
     nowIntro:
-      "Je poursuis mon apprentissage à travers deux axes complémentaires : le développement logiciel et le DevOps & Cloud, en privilégiant la pratique, les projets concrets et les bonnes pratiques.",
+      "Je poursuis mon apprentissage à travers trois axes complémentaires : les agents IA, le développement logiciel et le DevOps & Cloud, en privilégiant la pratique, les projets concrets et les bonnes pratiques.",
     nowPathTitle: "Comprendre les principes fondamentaux d’ASP.NET Core",
     nowCompleted: "Terminé sur Microsoft Learn · 7 juillet 2026.",
     nowCta: "Voir le parcours",
@@ -101,6 +102,11 @@ export const fr: SiteContent = {
     nowBlazorFocus:
       "Objectif : composants, routage, formulaires & validation, interaction avec les données — pour construire des interfaces web .NET modernes.",
     nowBlazorCta: "Continuer le parcours",
+    nowAiTitle: "Construire des agents IA",
+    nowAiStatus: "Certification LinkedIn Learning · 10 octobre 2026",
+    nowAiDescription:
+      "Apprentissage pratique des concepts permettant de concevoir des agents IA : raisonnement, utilisation d’outils, orchestration des tâches et intégration de modèles. Je consolide cette base à travers Mochi, mon projet personnel basé sur le RAG.",
+    nowAiCta: "Voir le certificat",
     nowDevopsTitle: "DevOps & Cloud",
     nowDevopsDescription:
       "Je développe mes compétences pratiques en DevOps à travers des exercices et des projets, en me concentrant sur la conteneurisation, l'automatisation CI/CD et le déploiement cloud.",
@@ -359,6 +365,63 @@ export const fr: SiteContent = {
   ],
   personalProjects: [
     {
+      id: "mochi",
+      title: "Mochi 🍡",
+      category: "Projet personnel · Intelligence artificielle",
+      subtitle: "Your Personal AI Knowledge Assistant",
+      description:
+        "Un assistant de connaissance personnel qui explore une façon plus naturelle d’interroger ses documents, avec une architecture pensée autour du Retrieval-Augmented Generation (RAG).",
+      preview: {
+        kind: "mochi-video",
+        videoSrc: "/assets/projects/mochi/mochii.mp4",
+        caption: "Vidéo de présentation de l’interface Mochi",
+        story: {
+          title: "Une première exploration, construite en apprenant",
+          paragraphs: [
+            "Mochi est mon premier projet personnel autour des agents IA. J’ai voulu dépasser la théorie en construisant un assistant de connaissance fondé sur le RAG, pour comprendre comment relier des documents à des réponses contextualisées.",
+            "C’est une première étape, encore en apprentissage, dans un domaine qui m’intéresse profondément et dans lequel je souhaite développer progressivement une expertise professionnelle.",
+          ],
+        },
+        ragFlow: {
+          title: "Le principe RAG, en un regard",
+          description:
+            "Un schéma conceptuel du parcours entre les documents, la recherche de contexte et une réponse générée par l’IA.",
+          steps: [
+            {
+              title: "Documents & question",
+              description: "Le contenu de référence et la question de l’utilisateur.",
+            },
+            {
+              title: "Recherche sémantique",
+              description: "Repérer les passages les plus pertinents pour la question.",
+            },
+            {
+              title: "Contexte utile",
+              description: "Transmettre ces éléments comme contexte au modèle.",
+            },
+            {
+              title: "Réponse contextualisée",
+              description: "Générer une réponse à partir du contexte retrouvé.",
+            },
+          ],
+        },
+      },
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "pgvector",
+        "Google Gemini",
+        "RAG",
+      ],
+      links: {},
+    },
+    {
       id: "wayline",
       title: "Wayline",
       category: "Application web full-stack",
@@ -565,7 +628,36 @@ export const fr: SiteContent = {
     { title: "Frontend & Web", items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Radix UI"] },
     { title: "Mobile", items: ["Flutter 3.10+", "Dart", "GetX", "Firebase FCM", "Auth sociale", "Deep Linking"] },
     { title: "Backend & Data", items: ["Supabase", "Node.js", "PostgreSQL", "Spring Boot", "REST API", "TanStack Query", "Zustand", "Zod"] },
-    { title: "DevOps & Outils", items: ["Vercel CI/CD", "Vitest", "Sentry", "Git/GitHub", "PNPM", "Postman", "Figma"] },
+    {
+      title: "DevOps & Outils",
+      items: [
+        "Microsoft Azure",
+        "Azure DevOps",
+        "Azure Container Registry",
+        "Azure App Service",
+        "Vercel",
+        "Docker",
+        "CI/CD",
+        "Vitest",
+        "Sentry",
+        "Git/GitHub",
+        "PNPM",
+        "Postman",
+        "Figma",
+      ],
+    },
+    {
+      title: "IA Générative & Agents IA",
+      items: [
+        "Gemini API",
+        "Prompt Engineering",
+        "Intégration de LLM",
+        "Retrieval-Augmented Generation (RAG)",
+        "Embeddings",
+        "Recherche vectorielle",
+        "Développement d’agents IA",
+      ],
+    },
     { title: "IA & Intégrations", items: ["OpenAI API", "Twilio", "Resend", "Recharts", "Google Sign-In"] },
     { title: "Soft Skills", items: ["Agile / Scrum", "Problem Solving", "Sens du produit & UX", "Leadership technique", "Veille technologique"] },
   ],

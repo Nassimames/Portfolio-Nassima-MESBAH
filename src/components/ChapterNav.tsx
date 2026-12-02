@@ -52,8 +52,8 @@ export function ChapterNav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md lg:hidden">
-        <div className="flex items-center justify-between px-5 py-4">
+      <header className="fixed inset-x-0 top-0 z-50 flex max-h-dvh flex-col overflow-hidden border-b border-line bg-paper/95 backdrop-blur-md lg:hidden">
+        <div className="flex shrink-0 items-center justify-between px-5 py-4">
           <a href="#cover" className="flex items-center gap-2">
             <LogoMark size="sm" />
             <span className="font-display text-lg">{profile.shortName}</span>
@@ -63,7 +63,9 @@ export function ChapterNav() {
             <button
               type="button"
               onClick={() => setOpen(!open)}
-              aria-label={ui.menu}
+              aria-label={open ? ui.collapseMenu : ui.menu}
+              aria-expanded={open}
+              aria-controls="mobile-chapter-menu"
               className="rounded border border-line p-2"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
@@ -71,7 +73,11 @@ export function ChapterNav() {
           </div>
         </div>
         {open && (
-          <nav className="border-t border-line px-5 py-4">
+          <nav
+            id="mobile-chapter-menu"
+            aria-label={ui.menu}
+            className="hidden-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-line px-5 py-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
+          >
             {chapters.map((ch) => {
               const Icon = chapterIcons[ch.id] ?? BookOpen;
               return (
@@ -79,19 +85,28 @@ export function ChapterNav() {
                   key={ch.id}
                   href={ch.href}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center gap-3 rounded py-2.5 text-sm ${
-                    active === ch.id ? "font-medium text-ink" : "text-ink-soft"
+                  aria-current={active === ch.id ? "location" : undefined}
+                  className={`flex min-h-11 items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
+                    active === ch.id
+                      ? "bg-ink font-medium text-paper"
+                      : "text-ink-soft hover:bg-paper-dark"
                   }`}
                 >
                   <span className="relative inline-flex items-center">
-                    <Icon size={16} strokeWidth={1.75} />
+                    <Icon
+                      size={16}
+                      strokeWidth={1.75}
+                      className={active === ch.id ? "text-paper" : "text-ink-muted"}
+                    />
                     {ch.id === "now" && (
                       <span className="absolute -right-2 -top-1">
                         <AttentionDot />
                       </span>
                     )}
                   </span>
-                  <span className="font-mono text-xs text-ink-muted">{ch.number}</span>
+                  <span className={`font-mono text-xs ${active === ch.id ? "text-paper/60" : "text-ink-muted"}`}>
+                    {ch.number}
+                  </span>
                   {ch.label}
                 </a>
               );
@@ -151,7 +166,10 @@ export function ChapterNav() {
           </button>
         )}
 
-        <nav className="flex flex-1 flex-col gap-1">
+        <nav
+          aria-label={ui.menu}
+          className="hidden-scrollbar min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain lg:flex"
+        >
           {chapters.map((ch) => {
             const Icon = chapterIcons[ch.id] ?? BookOpen;
             const isActive = active === ch.id;
@@ -161,6 +179,7 @@ export function ChapterNav() {
                 key={ch.id}
                 href={ch.href}
                 title={collapsed ? ch.label : undefined}
+                aria-current={isActive ? "location" : undefined}
                 className={`group flex items-center rounded transition ${
                   collapsed ? "justify-center px-2 py-2.5" : "gap-3 px-2 py-2 text-sm"
                 } ${

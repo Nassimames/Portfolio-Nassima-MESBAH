@@ -15,7 +15,7 @@ export const en: SiteContent = {
     phone: "+212 6 97 89 75 16",
     github: "https://github.com/Nassimames",
     location: "Casablanca, Morocco",
-    cvPath: "/assets/cv/Nassima-MESBAH-CV.pdf",
+    cvPath: "/assets/cv/CV Nassima english.pdf",
     avatarPath: "/assets/profile/avatar.png",
     tagline:
       "I build demanding digital products — from Moroccan marketplaces to hospital ecosystems.",
@@ -51,11 +51,12 @@ export const en: SiteContent = {
     projectsIntro:
       "Real deliverable screenshots — GoBeldi, QuranApp, MyShop, Mobile, GAD-H and Mooster.",
     personalProjectsIntro:
-      "Independent products shaped around real-world workflows, thoughtful business rules, and useful interfaces.",
+      "Independent projects that start with real questions and take shape as useful products — from business workflows to exploring artificial intelligence.",
     personalProjectFeatures: "Key features",
     technologyStack: "Technology stack",
     liveDemo: "Live Demo",
     viewSourceCode: "View Source Code",
+    linkedinDemo: "Watch the LinkedIn demo",
     certificationsIntro:
       "Cisco Networking Academy, IBM Coursera — Python, AI, Big Data and English for IT.",
     skillsIntro:
@@ -92,7 +93,7 @@ export const en: SiteContent = {
     githubLabel: "GitHub",
     nowEyebrow: "Now · Learning",
     nowIntro:
-      "I’m continuing my learning through two complementary tracks: software development and DevOps & Cloud, with a focus on hands-on practice, real-world projects, and best practices.",
+      "I’m continuing my learning through three complementary tracks: AI agents, software development, and DevOps & Cloud, with a focus on hands-on practice, real-world projects, and best practices.",
     nowPathTitle: "Understand the fundamentals of ASP.NET Core",
     nowCompleted: "Completed on Microsoft Learn · July 7, 2026.",
     nowCta: "View learning path",
@@ -101,6 +102,11 @@ export const en: SiteContent = {
     nowBlazorFocus:
       "Focus: components, routing, forms & validation, and data interaction — to build modern .NET web UIs.",
     nowBlazorCta: "Continue learning path",
+    nowAiTitle: "Building AI Agents",
+    nowAiStatus: "LinkedIn Learning certificate · October 10, 2026",
+    nowAiDescription:
+      "Hands-on learning around the concepts used to design AI agents: reasoning, tool usage, task orchestration, and model integration. I’m applying this foundation through Mochi, my personal RAG-based project.",
+    nowAiCta: "View certificate",
     nowDevopsTitle: "DevOps & Cloud",
     nowDevopsDescription:
       "I'm building practical DevOps skills through hands-on exercises and projects, focusing on containerization, CI/CD automation, and cloud deployment.",
@@ -359,6 +365,63 @@ export const en: SiteContent = {
   ],
   personalProjects: [
     {
+      id: "mochi",
+      title: "Mochi 🍡",
+      category: "Personal Project · Artificial Intelligence",
+      subtitle: "Your Personal AI Knowledge Assistant",
+      description:
+        "A personal knowledge assistant exploring a more natural way to interact with documents, built around a Retrieval-Augmented Generation (RAG) architecture.",
+      preview: {
+        kind: "mochi-video",
+        videoSrc: "/assets/projects/mochi/mochii.mp4",
+        caption: "Mochi interface walkthrough",
+        story: {
+          title: "A first exploration, built by learning",
+          paragraphs: [
+            "Mochi is my first personal project exploring AI agents. I wanted to move beyond theory by building a RAG-based knowledge assistant and understanding how documents can inform contextual answers.",
+            "It is an early step in a field I care deeply about and where I hope to steadily build professional expertise.",
+          ],
+        },
+        ragFlow: {
+          title: "The RAG concept, at a glance",
+          description:
+            "A conceptual view of the journey from documents, through context retrieval, to an AI-generated answer.",
+          steps: [
+            {
+              title: "Documents & question",
+              description: "The reference material and the user's question.",
+            },
+            {
+              title: "Semantic retrieval",
+              description: "Find the passages most relevant to the question.",
+            },
+            {
+              title: "Useful context",
+              description: "Pass those passages to the model as context.",
+            },
+            {
+              title: "Contextual answer",
+              description: "Generate an answer grounded in the retrieved context.",
+            },
+          ],
+        },
+      },
+      stack: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "pgvector",
+        "Google Gemini",
+        "RAG",
+      ],
+      links: {},
+    },
+    {
       id: "wayline",
       title: "Wayline",
       category: "Full-Stack Web Application",
@@ -565,7 +628,36 @@ export const en: SiteContent = {
     { title: "Frontend & Web", items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Radix UI"] },
     { title: "Mobile", items: ["Flutter 3.10+", "Dart", "GetX", "Firebase FCM", "Social Auth", "Deep Linking"] },
     { title: "Backend & Data", items: ["Supabase", "Node.js", "PostgreSQL", "Spring Boot", "REST API", "TanStack Query", "Zustand", "Zod"] },
-    { title: "DevOps & Tools", items: ["Vercel CI/CD", "Vitest", "Sentry", "Git/GitHub", "PNPM", "Postman", "Figma"] },
+    {
+      title: "DevOps & Tools",
+      items: [
+        "Microsoft Azure",
+        "Azure DevOps",
+        "Azure Container Registry",
+        "Azure App Service",
+        "Vercel",
+        "Docker",
+        "CI/CD",
+        "Vitest",
+        "Sentry",
+        "Git/GitHub",
+        "PNPM",
+        "Postman",
+        "Figma",
+      ],
+    },
+    {
+      title: "Generative AI & AI Agents",
+      items: [
+        "Gemini API",
+        "Prompt Engineering",
+        "LLM Integration",
+        "Retrieval-Augmented Generation (RAG)",
+        "Embeddings",
+        "Vector Search",
+        "AI Agents Development",
+      ],
+    },
     { title: "AI & Integrations", items: ["OpenAI API", "Twilio", "Resend", "Recharts", "Google Sign-In"] },
     { title: "Soft Skills", items: ["Agile / Scrum", "Problem Solving", "Product & UX mindset", "Technical leadership", "Tech watch"] },
   ],

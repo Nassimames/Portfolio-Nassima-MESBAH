@@ -102,6 +102,20 @@ export type PersonalProject = {
           action: string;
           categories: string[];
         };
+      }
+      | {
+        kind: "mochi-video";
+        caption: string;
+        videoSrc: string;
+        story: {
+          title: string;
+          paragraphs: string[];
+        };
+        ragFlow: {
+          title: string;
+          description: string;
+          steps: { title: string; description: string }[];
+        };
       };
   features?: PersonalProjectFeature[];
   highlights?: string[];
@@ -109,7 +123,8 @@ export type PersonalProject = {
   stack: string[];
   links: {
     demo?: string;
-    source: string;
+    source?: string;
+    linkedin?: string;
   };
 };
 
@@ -173,6 +188,7 @@ export type SiteContent = {
     technologyStack: string;
     liveDemo: string;
     viewSourceCode: string;
+    linkedinDemo: string;
     certificationsIntro: string;
     skillsIntro: string;
     contactIntro: string;
@@ -213,6 +229,10 @@ export type SiteContent = {
     nowBlazorStatus: string;
     nowBlazorFocus: string;
     nowBlazorCta: string;
+    nowAiTitle: string;
+    nowAiStatus: string;
+    nowAiDescription: string;
+    nowAiCta: string;
     nowDevopsTitle: string;
     nowDevopsDescription: string;
     nowDockerLabsTitle: string;

@@ -11,6 +11,7 @@ import {
   Database,
   Globe2,
   Github,
+  Linkedin,
   MapPin,
   Package,
   Route,
@@ -19,7 +20,12 @@ import {
   Workflow,
 } from "lucide-react";
 import { useContent } from "@/context/LocaleContext";
-import type { PersonalProjectFeature, PersonalProjectStage } from "@/i18n/types";
+import type {
+  PersonalProject,
+  PersonalProjectFeature,
+  PersonalProjectStage,
+  SiteContent,
+} from "@/i18n/types";
 
 const featureIcons = {
   products: Package,
@@ -215,6 +221,154 @@ function AtelierStoreIllustration({
     </figure>
   );
 }
+
+function MochiProjectCard({
+  project,
+  ui,
+}: {
+  project: PersonalProject;
+  ui: SiteContent["ui"];
+}) {
+  if (project.preview.kind !== "mochi-video") {
+    return null;
+  }
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5 }}
+      className="overflow-hidden border border-line bg-white shadow-sm"
+    >
+      <header className="bg-[#244d46] px-6 py-8 text-[#f7f4ee] sm:px-10 sm:py-10">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 sm:text-xs">
+          {project.category}
+        </p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+          <h3 className="font-display text-5xl leading-none sm:text-6xl">{project.title}</h3>
+          <span className="border border-white/30 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+            RAG · AI
+          </span>
+        </div>
+        <p className="mt-4 font-display text-xl text-[#e1cfc2] sm:text-2xl">
+          {project.subtitle}
+        </p>
+      </header>
+
+      <div className="grid gap-8 p-5 sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-10 lg:p-10">
+        <figure className="min-w-0">
+          <div className="overflow-hidden border border-line bg-[#171a18] shadow-lg">
+            <video
+              className="block aspect-video h-auto w-full object-contain"
+              controls
+              playsInline
+              preload="none"
+              aria-label={project.preview.caption}
+            >
+              <source src={project.preview.videoSrc} type="video/mp4" />
+            </video>
+          </div>
+          <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+            {project.preview.caption}
+          </figcaption>
+        </figure>
+
+        <div>
+          <p className="text-base leading-relaxed text-ink-soft">{project.description}</p>
+          <section className="mt-7 border-l-2 border-[#78927b] bg-[#f7f8f4] p-5">
+            <h4 className="font-display text-2xl">{project.preview.story.title}</h4>
+            {project.preview.story.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-3 text-sm leading-relaxed text-ink-soft">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+
+          {(project.links.demo || project.links.source || project.links.linkedin) && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.links.demo && (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 bg-ink px-4 py-2 text-sm font-medium text-paper transition hover:bg-[#244d46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  {ui.liveDemo}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.links.source && (
+                <a
+                  href={project.links.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <Github size={16} aria-hidden="true" />
+                  {ui.viewSourceCode}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.links.linkedin && (
+                <a
+                  href={project.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <Linkedin size={16} aria-hidden="true" />
+                  {ui.linkedinDemo}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <section className="border-t border-line bg-[#fbfaf7] px-5 py-8 sm:px-8 lg:px-10">
+        <div className="max-w-2xl">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#41675d]">
+            Retrieval-Augmented Generation
+          </p>
+          <h4 className="mt-2 font-display text-3xl">{project.preview.ragFlow.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            {project.preview.ragFlow.description}
+          </p>
+        </div>
+        <ol className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {project.preview.ragFlow.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="border border-line bg-white p-4 transition-colors hover:border-[#78927b]"
+            >
+              <span className="font-mono text-xs text-[#78927b]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h5 className="mt-3 font-medium">{step.title}</h5>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <footer className="border-t border-line px-5 py-6 sm:px-8 lg:px-10">
+        <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+          {ui.technologyStack}
+        </h4>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label={ui.technologyStack}>
+          {project.stack.map((technology) => (
+            <li key={technology}>
+              <span className="tag text-[10px]">{technology}</span>
+            </li>
+          ))}
+        </ul>
+      </footer>
+    </motion.article>
+  );
+}
+
 export function PersonalProjectsChapter() {
   const { personalProjects, ui } = useContent();
 
@@ -229,7 +383,10 @@ export function PersonalProjectsChapter() {
         <p className="mt-4 max-w-2xl text-ink-soft">{ui.personalProjectsIntro}</p>
 
         <div className="mt-12 space-y-10">
-          {personalProjects.map((project) => (
+          {personalProjects.map((project) =>
+            project.preview.kind === "mochi-video" ? (
+              <MochiProjectCard key={project.id} project={project} ui={ui} />
+            ) : (
             <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 24 }}
@@ -301,16 +458,18 @@ export function PersonalProjectsChapter() {
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
                     )}
-                    <a
-                      href={project.links.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                    >
-                      <Github size={16} aria-hidden="true" />
-                      {ui.viewSourceCode}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
+                    {project.links.source && (
+                      <a
+                        href={project.links.source}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-4 py-2 text-sm font-medium transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                      >
+                        <Github size={16} aria-hidden="true" />
+                        {ui.viewSourceCode}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -473,7 +632,8 @@ export function PersonalProjectsChapter() {
                 </details>
               )}
             </motion.article>
-          ))}
+            ),
+          )}
         </div>
       </div>
     </section>

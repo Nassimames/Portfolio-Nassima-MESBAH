@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, BookOpen, Cloud, Sparkles, Trophy } from "lucide-react";
+import { ArrowUpRight, Bot, BookOpen, Cloud, Sparkles, Trophy } from "lucide-react";
 import { useContent } from "@/context/LocaleContext";
 
 const ASPNET_PATH_URL =
@@ -11,6 +11,9 @@ const BLAZOR_PATH_URL =
 const DOCKER_LABS_URL =
   "https://academy.kube-ops.com/courses/887165bf-3cf4-43ad-8960-f785f40bad0a/lessons/8dc8f025-bcaa-41ed-9a46-cd6fc0b6d92c";
 const DEVOPS_TOPICS = ["Linux", "Git", "Docker", "CI/CD", "Azure", "Azure DevOps"];
+const AI_AGENT_CERTIFICATE =
+  "/assets/certs/CertificatDaccomplissement_Construire des agents IA.pdf";
+const AI_TOPICS = ["AI Agents", "RAG", "LLMs", "Embeddings", "LangChain", "Tool Calling"];
 
 export function NowChapter() {
   const { ui } = useContent();
@@ -34,7 +37,7 @@ export function NowChapter() {
             <p className="text-lg leading-relaxed text-ink-soft">{ui.nowIntro}</p>
 
             <div className="flex flex-wrap gap-2">
-              {[".NET", "ASP.NET Core", "C#", "Web", "Architecture"].map((t) => (
+              {["AI Agents", ".NET", "ASP.NET Core", "C#", "Web", "DevOps"].map((t) => (
                 <span key={t} className="tag text-[10px]">
                   {t}
                 </span>
@@ -50,6 +53,48 @@ export function NowChapter() {
               transition={{ delay: 0.06 }}
               className="space-y-4"
             >
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                className="border border-[#78927b] bg-[#f7f8f4] p-6"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#78927b] bg-white">
+                    <Bot size={18} className="text-[#41675d]" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#41675d]">
+                      AI · Learning Path
+                    </p>
+                    <h3 className="mt-2 font-display text-xl leading-snug">{ui.nowAiTitle}</h3>
+                    <p className="mt-2 text-sm text-ink-soft">{ui.nowAiStatus}</p>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+                  {ui.nowAiDescription}
+                </p>
+
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label={ui.nowAiTitle}>
+                  {AI_TOPICS.map((topic) => (
+                    <li key={topic}>
+                      <span className="tag text-[10px]">{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={AI_AGENT_CERTIFICATE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 border border-line bg-white px-4 py-2 text-sm transition hover:border-ink"
+                >
+                  {ui.nowAiCta}
+                  <ArrowUpRight size={14} />
+                </a>
+              </motion.div>
+
               <div className="border border-line bg-white p-6">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-paper">
